@@ -3,7 +3,12 @@
 import Image from "next/image";
 import type { KeyboardEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import roundsData from "@/data/rounds.json";
+import {
+  createBlankRound,
+  difficultyOrder,
+  type Difficulty,
+  type Round,
+} from "@/lib/rounds";
 import styles from "./page.module.css";
 import { useConfetti } from "./useConfetti";
 import {
@@ -13,32 +18,14 @@ import {
   type LeaderboardEntry,
 } from "./leaderboard";
 
-type Difficulty = "Yellow" | "Green" | "Blue" | "Purple";
-
-type Group = {
-  difficulty: Difficulty;
-  title: string;
-  terms: string[];
-  rationale: string;
-};
-
-type Round = {
-  title: string;
-  subtitle: string;
-  groups: Group[];
-};
-
 type Tile = {
   term: string;
   groupTitle: string;
   difficulty: Difficulty;
 };
 
-const difficultyOrder: Difficulty[] = ["Yellow", "Green", "Blue", "Purple"];
 const requiredSelectionCount = 4;
 const mistakeLimit = 4;
-const rounds = roundsData as Round[];
-const totalRounds = rounds.length;
 
 function seededShuffle(items: Tile[], roundIndex: number, resetCount: number) {
   return [...items].sort((a, b) => {
@@ -102,13 +89,18 @@ function useTimer(running: boolean) {
 }
 
 // ─── Screens ───────────────────────────────────────────────────────────────────
-type Screen = "home" | "game" | "leaderboard";
+type Screen = "home" | "game" | "leaderboard" | "teacher";
 
 export default function Home() {
   const [screen, setScreen] = useState<Screen>("home");
+  const [rounds, setRounds] = useState<Round[]>([]);
+  const [roundsLoading, setRoundsLoading] = useState(true);
+  const [roundsError, setRoundsError] = useState("");
   const [competitionMode, setCompetitionMode] = useState(false);
   const [playerName, setPlayerName] = useState("");
   const [nameInput, setNameInput] = useState("");
+  const [teacherPassword, setTeacherPassword] = useState("");
+  const [teacherError, setTeacherError] = useState("");
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
   // round times recorded per round in competition mode
@@ -118,14 +110,41 @@ export default function Home() {
 
   const fireConfetti = useConfetti();
 
+  const loadRounds = useCallback(async () => {
+    setRoundsLoading(true);
+    setRoundsError("");
+
+    try {
+      const response = await fetch("/api/rounds", { cache: "no-store" });
+      const data = (await response.json()) as { rounds?: Round[]; error?: string };
+
+      if (!response.ok || !data.rounds) {
+        throw new Error(data.error ?? "Unable to load rounds.");
+      }
+
+      setRounds(data.rounds);
+    } catch (error) {
+      setRoundsError(error instanceof Error ? error.message : "Unable to load rounds.");
+    } finally {
+      setRoundsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Rounds are server-owned and must be fetched when the client app mounts.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadRounds();
+  }, [loadRounds]);
+
   function startFreePlay() {
+    if (rounds.length === 0) return;
     setCompetitionMode(false);
     setScreen("game");
   }
 
   function startCompetition() {
     const name = nameInput.trim();
-    if (!name) return;
+    if (!name || rounds.length === 0) return;
     setPlayerName(name);
     setCompetitionMode(true);
     setRoundTimes([]);
@@ -136,7 +155,7 @@ export default function Home() {
   function handleGameComplete(times: number[], mistakes: number, completed: number) {
     if (competitionMode) {
       const totalMs = times.reduce((a, b) => a + b, 0);
-      const isWin = completed === totalRounds;
+      const isWin = completed === rounds.length;
       if (isWin) {
         const entry: LeaderboardEntry = {
           name: playerName,
@@ -160,6 +179,27 @@ export default function Home() {
     setScreen("leaderboard");
   }
 
+  async function handleTeacherLogin() {
+    setTeacherError("");
+
+    try {
+      const response = await fetch("/api/teacher/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: teacherPassword }),
+      });
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error ?? "Invalid password.");
+      }
+
+      setScreen("teacher");
+    } catch (error) {
+      setTeacherError(error instanceof Error ? error.message : "Invalid password.");
+    }
+  }
+
   if (screen === "leaderboard") {
     return (
       <LeaderboardScreen
@@ -168,6 +208,7 @@ export default function Home() {
         roundTimes={roundTimes}
         totalMistakes={totalMistakes}
         completedCount={completedCount}
+        totalRounds={rounds.length}
         onPlayAgain={() => {
           setNameInput(playerName);
           setScreen("home");
@@ -179,6 +220,7 @@ export default function Home() {
   if (screen === "game") {
     return (
       <GameScreen
+        rounds={rounds}
         competitionMode={competitionMode}
         playerName={playerName}
         onComplete={handleGameComplete}
@@ -188,13 +230,34 @@ export default function Home() {
     );
   }
 
+  if (screen === "teacher") {
+    return (
+      <TeacherScreen
+        rounds={rounds}
+        password={teacherPassword}
+        onBack={() => setScreen("home")}
+        onSaved={(nextRounds) => {
+          setRounds(nextRounds);
+          setScreen("home");
+        }}
+      />
+    );
+  }
+
   return (
     <HomeScreen
+      roundsLoading={roundsLoading}
+      roundsError={roundsError}
+      roundsCount={rounds.length}
       nameInput={nameInput}
       onNameChange={setNameInput}
       onFreePlay={startFreePlay}
       onCompete={startCompetition}
       onShowLeaderboard={showLeaderboard}
+      teacherPassword={teacherPassword}
+      teacherError={teacherError}
+      onTeacherPasswordChange={setTeacherPassword}
+      onTeacherLogin={handleTeacherLogin}
       leaderboard={getLeaderboard()}
     />
   );
@@ -202,20 +265,36 @@ export default function Home() {
 
 // ─── Home screen ───────────────────────────────────────────────────────────────
 function HomeScreen({
+  roundsLoading,
+  roundsError,
+  roundsCount,
   nameInput,
   onNameChange,
   onFreePlay,
   onCompete,
   onShowLeaderboard,
+  teacherPassword,
+  teacherError,
+  onTeacherPasswordChange,
+  onTeacherLogin,
   leaderboard,
 }: {
+  roundsLoading: boolean;
+  roundsError: string;
+  roundsCount: number;
   nameInput: string;
   onNameChange: (v: string) => void;
   onFreePlay: () => void;
   onCompete: () => void;
   onShowLeaderboard: () => void;
+  teacherPassword: string;
+  teacherError: string;
+  onTeacherPasswordChange: (v: string) => void;
+  onTeacherLogin: () => void;
   leaderboard: LeaderboardEntry[];
 }) {
+  const playDisabled = roundsLoading || roundsCount === 0;
+
   return (
     <main className={styles.homePage}>
       <div className={styles.homeCard}>
@@ -233,8 +312,9 @@ function HomeScreen({
         </div>
 
         <div className={styles.homeActions}>
-          <button className={styles.primaryBtn} onClick={onFreePlay} type="button">
-            Free Play
+          {roundsError && <p className={styles.errorText}>{roundsError}</p>}
+          <button className={styles.primaryBtn} disabled={playDisabled} onClick={onFreePlay} type="button">
+            {roundsLoading ? "Loading Rounds" : "Free Play"}
           </button>
 
           <div className={styles.divider}><span>or compete</span></div>
@@ -251,7 +331,7 @@ function HomeScreen({
             />
             <button
               className={styles.competeBtn}
-              disabled={!nameInput.trim()}
+              disabled={!nameInput.trim() || playDisabled}
               onClick={onCompete}
               type="button"
             >
@@ -264,6 +344,28 @@ function HomeScreen({
               View Leaderboard ({leaderboard.length})
             </button>
           )}
+
+          <div className={styles.divider}><span>teacher mode</span></div>
+
+          <div className={styles.competeRow}>
+            <input
+              className={styles.nameInput}
+              onKeyDown={(e) => e.key === "Enter" && onTeacherLogin()}
+              placeholder="Teacher password"
+              type="password"
+              value={teacherPassword}
+              onChange={(e) => onTeacherPasswordChange(e.target.value)}
+            />
+            <button
+              className={styles.competeBtn}
+              disabled={!teacherPassword.trim()}
+              onClick={onTeacherLogin}
+              type="button"
+            >
+              Teacher Tools
+            </button>
+          </div>
+          {teacherError && <p className={styles.errorText}>{teacherError}</p>}
         </div>
       </div>
     </main>
@@ -272,12 +374,14 @@ function HomeScreen({
 
 // ─── Game screen ───────────────────────────────────────────────────────────────
 function GameScreen({
+  rounds,
   competitionMode,
   playerName,
   onComplete,
   onExit,
   fireConfetti,
 }: {
+  rounds: Round[];
   competitionMode: boolean;
   playerName: string;
   onComplete: (times: number[], mistakes: number, completedCount: number) => void;
@@ -303,7 +407,9 @@ function GameScreen({
   );
 
   const { selected, message } = selectionState;
-  const round = rounds[roundIndex];
+  const totalRounds = rounds.length;
+  const noRounds = totalRounds === 0;
+  const round = rounds[roundIndex] ?? createBlankRound(1);
   const tiles = useMemo(
     () => getTiles(round, roundIndex, resetCount),
     [round, roundIndex, resetCount],
@@ -320,9 +426,7 @@ function GameScreen({
   const livesLeft = Math.max(mistakeLimit - (cumulativeMistakes + mistakes), 0);
   const isOutOfMistakes = livesLeft <= 0;
   const isLocked = isComplete || isOutOfMistakes;
-  const mistakesLeft = livesLeft;
   const progressLabel = `${livesLeft} of ${mistakeLimit} lives remaining`;
-  const allRoundsComplete = completedRounds.size === totalRounds;
 
   function updateSelected(next: string[], msg = selectionState.message) {
     setSelectionState({ selected: next, message: msg });
@@ -333,6 +437,7 @@ function GameScreen({
   }
 
   function changeRound(nextIndex: number) {
+    if (rounds.length === 0) return;
     setRoundIndex(nextIndex);
     updateSelected([], "Select four connected terms.");
     setSolved([]);
@@ -344,6 +449,7 @@ function GameScreen({
   function handleRoundKeyDown(event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
+    if (rounds.length === 0) return;
     const direction = event.key === "ArrowRight" ? 1 : -1;
     const nextIndex = (currentIndex + direction + rounds.length) % rounds.length;
     changeRound(nextIndex);
@@ -462,8 +568,6 @@ function GameScreen({
     updateSelected([], "Remaining terms reshuffled.");
     setResetCount((c) => c + 1);
   }
-  function goToNextRound() { changeRound((roundIndex + 1) % rounds.length); }
-
   function endRunEarly() {
     if (!competitionMode || gameComplete) return;
     const remaining = totalRounds - completedRounds.size;
@@ -474,6 +578,21 @@ function GameScreen({
     if (!ok) return;
     setGameComplete(true);
     onComplete(roundTimes, cumulativeMistakes + mistakes, completedRounds.size);
+  }
+
+  if (noRounds) {
+    return (
+      <main className={styles.page}>
+        <div className={styles.gameShell}>
+          <section className={styles.boardPanel}>
+            <p>No rounds are available yet.</p>
+            <button className={styles.exitBtn} onClick={onExit} type="button">
+              ← Back to menu
+            </button>
+          </section>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -692,12 +811,190 @@ function GameScreen({
 }
 
 // ─── Leaderboard screen ────────────────────────────────────────────────────────
+function TeacherScreen({
+  rounds,
+  password,
+  onBack,
+  onSaved,
+}: {
+  rounds: Round[];
+  password: string;
+  onBack: () => void;
+  onSaved: (rounds: Round[]) => void;
+}) {
+  const [draftRounds, setDraftRounds] = useState<Round[]>(rounds);
+  const [selectedRound, setSelectedRound] = useState(0);
+  const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const round = draftRounds[selectedRound] ?? createBlankRound(1);
+
+  function updateRound(patch: Partial<Round>) {
+    setDraftRounds((current) =>
+      current.map((item, index) => (index === selectedRound ? { ...item, ...patch } : item)),
+    );
+  }
+
+  function updateGroup(groupIndex: number, patch: Partial<Round["groups"][number]>) {
+    updateRound({
+      groups: round.groups.map((group, index) =>
+        index === groupIndex ? { ...group, ...patch } : group,
+      ),
+    });
+  }
+
+  function updateTerm(groupIndex: number, termIndex: number, value: string) {
+    updateGroup(groupIndex, {
+      terms: round.groups[groupIndex].terms.map((term, index) =>
+        index === termIndex ? value : term,
+      ),
+    });
+  }
+
+  function addRound() {
+    setDraftRounds((current) => {
+      const next = [...current, createBlankRound(current.length + 1)];
+      setSelectedRound(next.length - 1);
+      return next;
+    });
+  }
+
+  function removeCurrentRound() {
+    if (draftRounds.length <= 1) return;
+    const confirmed = window.confirm(`Delete "${round.title || "Untitled round"}"?`);
+    if (!confirmed) return;
+    setDraftRounds((current) => current.filter((_, index) => index !== selectedRound));
+    setSelectedRound((current) => Math.max(0, current - 1));
+  }
+
+  async function saveRounds() {
+    setSaving(true);
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/teacher/rounds", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "x-teacher-password": password,
+        },
+        body: JSON.stringify({ rounds: draftRounds }),
+      });
+      const data = (await response.json()) as { rounds?: Round[]; error?: string };
+
+      if (!response.ok || !data.rounds) {
+        throw new Error(data.error ?? "Unable to save rounds.");
+      }
+
+      setMessage("Saved.");
+      onSaved(data.rounds);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to save rounds.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <main className={styles.teacherPage}>
+      <section className={styles.teacherShell}>
+        <header className={styles.teacherTopbar}>
+          <div>
+            <p>Teacher Mode</p>
+            <h1>Round Editor</h1>
+          </div>
+          <div className={styles.teacherTopActions}>
+            <button onClick={addRound} type="button">Add Round</button>
+            <button disabled={draftRounds.length <= 1} onClick={removeCurrentRound} type="button">
+              Delete Round
+            </button>
+            <button onClick={onBack} type="button">Back</button>
+            <button className={styles.primaryAction} disabled={saving} onClick={saveRounds} type="button">
+              {saving ? "Saving" : "Save All"}
+            </button>
+          </div>
+        </header>
+
+        {message && <p className={styles.teacherMessage}>{message}</p>}
+
+        <div className={styles.teacherLayout}>
+          <nav className={styles.teacherRoundList} aria-label="Editable rounds">
+            {draftRounds.map((item, index) => (
+              <button
+                className={index === selectedRound ? styles.activeRound : ""}
+                key={`${item.title}-${index}`}
+                onClick={() => setSelectedRound(index)}
+                type="button"
+              >
+                <span>Round {index + 1}</span>
+                {item.title || "Untitled round"}
+              </button>
+            ))}
+          </nav>
+
+          <section className={styles.teacherEditor}>
+            <label>
+              Round name
+              <input
+                value={round.title}
+                onChange={(event) => updateRound({ title: event.target.value })}
+              />
+            </label>
+            <label>
+              Round description
+              <input
+                value={round.subtitle}
+                onChange={(event) => updateRound({ subtitle: event.target.value })}
+              />
+            </label>
+
+            <div className={styles.groupEditorGrid}>
+              {round.groups.map((group, groupIndex) => (
+                <article className={styles.groupEditor} key={group.difficulty}>
+                  <div className={styles.groupEditorHeader}>
+                    <span>{group.difficulty}</span>
+                    <input
+                      value={group.title}
+                      onChange={(event) => updateGroup(groupIndex, { title: event.target.value })}
+                    />
+                  </div>
+
+                  <div className={styles.termEditorGrid}>
+                    {group.terms.map((term, termIndex) => (
+                      <label key={termIndex}>
+                        Term {termIndex + 1}
+                        <input
+                          value={term}
+                          onChange={(event) => updateTerm(groupIndex, termIndex, event.target.value)}
+                        />
+                      </label>
+                    ))}
+                  </div>
+
+                  <label>
+                    Answer note
+                    <textarea
+                      value={group.rationale}
+                      onChange={(event) => updateGroup(groupIndex, { rationale: event.target.value })}
+                    />
+                  </label>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 function LeaderboardScreen({
   board,
   playerName,
   roundTimes,
   totalMistakes,
   completedCount,
+  totalRounds,
   onPlayAgain,
 }: {
   board: LeaderboardEntry[];
@@ -705,6 +1002,7 @@ function LeaderboardScreen({
   roundTimes: number[];
   totalMistakes: number;
   completedCount: number;
+  totalRounds: number;
   onPlayAgain: () => void;
 }) {
   const totalMs = roundTimes.reduce((a, b) => a + b, 0);

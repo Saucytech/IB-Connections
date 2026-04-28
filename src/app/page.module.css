@@ -1,6 +1,7 @@
 /* ─── Base ─────────────────────────────────────────────────────────────────── */
 .page,
 .homePage,
+.teacherPage,
 .leaderboardPage {
   min-height: 100svh;
   background:
@@ -772,6 +773,184 @@
   gap: 10px;
 }
 
+/* Teacher tools */
+.teacherPage {
+  display: grid;
+  place-items: start center;
+  padding: 24px 16px;
+}
+
+.teacherShell {
+  width: min(1100px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+.teacherTopbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #d7cbb9;
+  padding-bottom: 16px;
+}
+
+.teacherTopbar p {
+  color: #7a3427;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.teacherTopbar h1 {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.teacherTopActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.teacherTopActions button {
+  min-height: 36px;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fffaf0;
+  color: #171717;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.teacherTopActions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.teacherTopActions .primaryAction {
+  background: #171717;
+  color: #fffaf0;
+}
+
+.teacherMessage,
+.errorText {
+  color: #7a3427;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.teacherLayout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.teacherRoundList {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.teacherRoundList button {
+  min-height: 58px;
+  border: 1px solid #c8b99f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fffaf0;
+  color: #171717;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.teacherRoundList button span {
+  display: block;
+  margin-bottom: 3px;
+  color: #725f43;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.teacherRoundList .activeRound {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+  background: #ece1cc;
+}
+
+.teacherEditor,
+.groupEditor {
+  display: grid;
+  gap: 12px;
+}
+
+.teacherEditor label,
+.groupEditor label {
+  display: grid;
+  gap: 5px;
+  color: #725f43;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.teacherEditor input,
+.teacherEditor textarea {
+  width: 100%;
+  border: 1px solid #c8b99f;
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: #fffaf0;
+  color: #171717;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: none;
+}
+
+.teacherEditor textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.groupEditorGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.groupEditor {
+  border: 1px solid #d7cbb9;
+  border-radius: 10px;
+  padding: 12px;
+  background: rgba(255, 250, 240, 0.72);
+}
+
+.groupEditorHeader {
+  display: grid;
+  gap: 6px;
+}
+
+.groupEditorHeader span {
+  color: #7a3427;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.termEditorGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
 /* ─── Tablet (≤1060px) ─────────────────────────────────────────────────────── */
 @media (max-width: 1060px) {
   .gameShell {
@@ -914,6 +1093,21 @@
   .myResultStats { gap: 10px; }
 
   .myResultStats strong { font-size: 16px; }
+
+  .teacherTopbar,
+  .teacherLayout,
+  .groupEditorGrid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .teacherTopActions {
+    justify-content: stretch;
+  }
+
+  .teacherTopActions button {
+    flex: 1 1 120px;
+  }
 }
 
 /* ─── Very small (≤380px) ──────────────────────────────────────────────────── */
@@ -924,4 +1118,6 @@
     min-height: 50px;
     font-size: 9px;
   }
+
+  .termEditorGrid { grid-template-columns: 1fr; }
 }
