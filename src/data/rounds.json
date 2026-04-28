@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Revolution, Crisis, and Reform",
+    "subtitle": "HOTA Paper 3: Mexico, the Depression, and rights politics",
+    "groups": [
+      {
+        "difficulty": "Yellow",
+        "title": "Mexican Revolution Leaders",
+        "terms": ["Madero", "Zapata", "Villa", "Carranza"],
+        "rationale": "Major figures in the Mexican Revolution and its competing factions."
+      },
+      {
+        "difficulty": "Green",
+        "title": "Great Depression Responses",
+        "terms": ["New Deal", "TVA", "CCC", "Social Security Act"],
+        "rationale": "Key U.S. federal programs or policies responding to the Depression."
+      },
+      {
+        "difficulty": "Blue",
+        "title": "Mexican-American Civil Rights",
+        "terms": ["LULAC", "Sleepy Lagoon", "Zoot Suit Riots", "Mendez v. Westminster"],
+        "rationale": "Events and organizations tied to Mexican-American activism and discrimination."
+      },
+      {
+        "difficulty": "Purple",
+        "title": "Land and Labor Demands",
+        "terms": ["Plan de Ayala", "Ejidos", "Cardenas", "Article 27"],
+        "rationale": "Terms linked to land reform and revolutionary promises in Mexico."
+      }
+    ]
+  },
+  {
+    "title": "War and the Home Front",
+    "subtitle": "WWII diplomacy, mobilization, Pacific war, and civil liberties",
+    "groups": [
+      {
+        "difficulty": "Yellow",
+        "title": "WWII Allied Leaders",
+        "terms": ["Roosevelt", "Churchill", "Stalin", "Truman"],
+        "rationale": "Leaders central to Allied strategy and wartime diplomacy."
+      },
+      {
+        "difficulty": "Green",
+        "title": "U.S. Home Front Agencies and Policies",
+        "terms": ["War Production Board", "Office of Price Administration", "War Bonds", "Rationing"],
+        "rationale": "Tools used to mobilize the U.S. economy and civilians during WWII."
+      },
+      {
+        "difficulty": "Blue",
+        "title": "WWII Pacific Turning Points",
+        "terms": ["Pearl Harbor", "Midway", "Guadalcanal", "Iwo Jima"],
+        "rationale": "Major events shaping the Pacific War."
+      },
+      {
+        "difficulty": "Purple",
+        "title": "Wartime Civil Liberties Issues",
+        "terms": ["Executive Order 9066", "Korematsu", "Internment Camps", "Double V Campaign"],
+        "rationale": "Terms showing tensions between democracy, security, racism, and rights."
+      }
+    ]
+  },
+  {
+    "title": "Authoritarianism and Global Conflict",
+    "subtitle": "Paper 2: authoritarian rule and WWII Europe",
+    "groups": [
+      {
+        "difficulty": "Yellow",
+        "title": "Authoritarian Leaders",
+        "terms": ["Hitler", "Mussolini", "Stalin", "Franco"],
+        "rationale": "Common Paper 2 examples of authoritarian rulers."
+      },
+      {
+        "difficulty": "Green",
+        "title": "Methods of Authoritarian Control",
+        "terms": ["Propaganda", "Censorship", "Secret Police", "Indoctrination"],
+        "rationale": "Techniques used by authoritarian regimes to consolidate and maintain power."
+      },
+      {
+        "difficulty": "Blue",
+        "title": "WWII Europe Events",
+        "terms": ["Anschluss", "Munich Agreement", "Blitzkrieg", "Operation Barbarossa"],
+        "rationale": "Key developments in the outbreak and expansion of war in Europe."
+      },
+      {
+        "difficulty": "Purple",
+        "title": "Ideological Foundations",
+        "terms": ["Fascism", "Nazism", "Stalinism", "Militarism"],
+        "rationale": "Political ideologies or systems used to justify authoritarian rule and expansion."
+      }
+    ]
+  },
+  {
+    "title": "Rights, Resistance, and Protest",
+    "subtitle": "Paper 1 and HOTA rights movements: apartheid and U.S. protest",
+    "groups": [
+      {
+        "difficulty": "Yellow",
+        "title": "Civil Rights Leaders",
+        "terms": ["Martin Luther King Jr.", "Malcolm X", "Rosa Parks", "Cesar Chavez"],
+        "rationale": "Major figures in U.S. civil rights and protest movements."
+      },
+      {
+        "difficulty": "Green",
+        "title": "Civil Rights Legislation and Cases",
+        "terms": ["Brown v. Board", "Civil Rights Act", "Voting Rights Act", "Fair Housing Act"],
+        "rationale": "Landmark legal victories against segregation and discrimination."
+      },
+      {
+        "difficulty": "Blue",
+        "title": "Apartheid Terms",
+        "terms": ["National Party", "Pass Laws", "Sharpeville", "Soweto Uprising"],
+        "rationale": "Core Paper 1 terms connected to apartheid rule and resistance."
+      },
+      {
+        "difficulty": "Purple",
+        "title": "Protest Movements and Organizations",
+        "terms": ["SNCC", "Black Panthers", "AIM", "United Farm Workers"],
+        "rationale": "Organizations linked to broader protest politics from the 1950s-1970s."
+      }
+    ]
+  }
+]

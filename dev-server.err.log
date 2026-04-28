@@ -1,0 +1,9 @@
+⚠ You are using a non-standard "NODE_ENV" value in your environment. This creates inconsistencies in the project and is strongly advised against. Read more: https://nextjs.org/docs/messages/non-standard-node-env
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3010
+- PID:          38988
+- Dir:          K:\JarvisHQ\ib-history-connections
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 38988 /F to stop it.

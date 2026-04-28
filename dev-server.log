@@ -1,0 +1,74 @@
+
+> ib-history-connections@0.1.0 dev
+> next dev -p 3010
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3010
+- Network:       http://100.127.63.87:3010
+✓ Ready in 499ms
+Creating turbopack project { dir: 'K:\\JarvisHQ\\ib-history-connections', testMode: true }
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/dev/types/**/*.ts'
+
+
+ GET / 200 in 1779ms (next.js: 1609ms, application-code: 171ms)
+ GET / 200 in 126ms (next.js: 8ms, application-code: 118ms)
+ GET / 200 in 120ms (next.js: 51ms, application-code: 69ms)
+ GET / 200 in 37ms (next.js: 3ms, application-code: 34ms)
+ GET / 200 in 41ms (next.js: 3ms, application-code: 38ms)
+ GET / 200 in 36ms (next.js: 3ms, application-code: 33ms)
+ GET / 200 in 36ms (next.js: 3ms, application-code: 34ms)
+ GET / 200 in 50ms (next.js: 2ms, application-code: 47ms)
+ GET / 200 in 39ms (next.js: 3ms, application-code: 37ms)
+ GET / 200 in 88ms (next.js: 6ms, application-code: 82ms)
+ GET / 200 in 46ms (next.js: 3ms, application-code: 43ms)
+ GET / 200 in 199ms (next.js: 82ms, application-code: 117ms)
+ GET / 200 in 57ms (next.js: 3ms, application-code: 54ms)
+ GET / 200 in 32ms (next.js: 1993µs, application-code: 30ms)
+ GET / 200 in 36ms (next.js: 2ms, application-code: 34ms)
+ GET / 200 in 31ms (next.js: 3ms, application-code: 29ms)
+ GET / 200 in 31ms (next.js: 1821µs, application-code: 29ms)
+ GET / 200 in 32ms (next.js: 1660µs, application-code: 30ms)
+ GET / 200 in 39ms (next.js: 3ms, application-code: 36ms)
+ GET / 200 in 33ms (next.js: 1803µs, application-code: 31ms)
+ GET / 200 in 37ms (next.js: 2ms, application-code: 35ms)
+ GET / 200 in 39ms (next.js: 2ms, application-code: 37ms)
+ GET / 200 in 34ms (next.js: 3ms, application-code: 31ms)
+ GET / 200 in 31ms (next.js: 1852µs, application-code: 29ms)
+ GET / 200 in 38ms (next.js: 2ms, application-code: 36ms)
+ GET / 200 in 148ms (next.js: 62ms, application-code: 86ms)
+ GET / 200 in 36ms (next.js: 3ms, application-code: 33ms)
+ GET / 200 in 46ms (next.js: 3ms, application-code: 44ms)
+ GET / 200 in 34ms (next.js: 2ms, application-code: 32ms)
+ GET / 200 in 34ms (next.js: 1941µs, application-code: 32ms)
+ GET / 200 in 62ms (next.js: 2ms, application-code: 60ms)
+ GET / 200 in 45ms (next.js: 3ms, application-code: 41ms)
+ GET / 200 in 31ms (next.js: 3ms, application-code: 28ms)
+ GET / 200 in 327ms (next.js: 126ms, application-code: 201ms)
+ GET / 200 in 162ms (next.js: 73ms, application-code: 89ms)
+ GET / 200 in 200ms (next.js: 87ms, application-code: 113ms)
+ GET / 200 in 40ms (next.js: 3ms, application-code: 37ms)
+ GET / 200 in 40ms (next.js: 3ms, application-code: 37ms)
+ GET / 200 in 31ms (next.js: 2ms, application-code: 29ms)
+ GET / 200 in 33ms (next.js: 3ms, application-code: 30ms)
+ GET / 200 in 45ms (next.js: 2ms, application-code: 42ms)
+ GET / 200 in 31ms (next.js: 2ms, application-code: 29ms)
+ GET / 200 in 154ms (next.js: 62ms, application-code: 92ms)
+ GET / 200 in 192ms (next.js: 77ms, application-code: 115ms)
+ GET / 200 in 32ms (next.js: 1867µs, application-code: 30ms)
+✓ Compiled in 20ms
+ GET / 200 in 178ms (next.js: 74ms, application-code: 103ms)
+ GET / 200 in 38ms (next.js: 3ms, application-code: 35ms)
+ GET / 200 in 33ms (next.js: 2ms, application-code: 31ms)
+ GET / 200 in 32ms (next.js: 2ms, application-code: 30ms)
+ GET / 200 in 37ms (next.js: 2ms, application-code: 34ms)
+ GET / 200 in 37ms (next.js: 2ms, application-code: 35ms)
+ GET / 200 in 41ms (next.js: 1836µs, application-code: 39ms)
+ GET / 200 in 181ms (next.js: 69ms, application-code: 112ms)
+ GET / 200 in 61ms (next.js: 12ms, application-code: 49ms)
+ GET / 200 in 33ms (next.js: 3ms, application-code: 31ms)
+ GET / 200 in 31ms (next.js: 2ms, application-code: 29ms)
+[?25h

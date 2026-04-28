@@ -1,0 +1,927 @@
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+.page,
+.homePage,
+.leaderboardPage {
+  min-height: 100svh;
+  background:
+    linear-gradient(90deg, rgba(22, 22, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(22, 22, 22, 0.04) 1px, transparent 1px),
+    #f4efe4;
+  background-size: 42px 42px;
+  color: #171717;
+  font-family: var(--font-geist-sans);
+}
+
+/* ─── Home screen ──────────────────────────────────────────────────────────── */
+.homePage {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.homeCard {
+  width: min(480px, 100%);
+  display: grid;
+  gap: 24px;
+  background: #fffaf0;
+  border: 1px solid #c8b99f;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.homeMap {
+  width: 100%;
+  height: auto;
+  border: 1px solid #cabba4;
+  border-radius: 8px;
+  background: #fffaf0;
+}
+
+.homeBrand {
+  display: grid;
+  gap: 8px;
+}
+
+.homeBrand p {
+  color: #7a3427;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.homeBrand h1 {
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.homeBrand span {
+  width: fit-content;
+  border: 1px solid #c8b99f;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #f4efe4;
+  color: #4d4438;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.homeActions {
+  display: grid;
+  gap: 12px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d7cbb9;
+}
+
+.competeRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.nameInput {
+  border: 1px solid #c8b99f;
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 46px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.nameInput:focus {
+  border-color: #171717;
+  outline: 2px solid #171717;
+  outline-offset: 1px;
+}
+
+.primaryBtn {
+  height: 46px;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  background: #171717;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 850;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primaryBtn:hover { background: #333; }
+
+.competeBtn {
+  height: 46px;
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: #7a3427;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 850;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.competeBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.competeBtn:not(:disabled):hover { background: #9a4437; }
+
+.ghostBtn {
+  height: 40px;
+  border: 1px solid #c8b99f;
+  border-radius: 8px;
+  background: transparent;
+  color: #4d4438;
+  font: inherit;
+  font-weight: 750;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ghostBtn:hover { background: #ece1cc; }
+
+/* ─── Game layout ──────────────────────────────────────────────────────────── */
+.gameShell {
+  width: min(1100px, calc(100% - 32px));
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.contextPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid #d7cbb9;
+  padding-right: 24px;
+}
+
+.mapImage {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #cabba4;
+  border-radius: 8px;
+  background: #fffaf0;
+  object-fit: contain;
+}
+
+.brandBlock {
+  display: grid;
+  gap: 6px;
+}
+
+.brandBlock p,
+.kicker {
+  color: #7a3427;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.brandBlock h1 {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.brandBlock span {
+  width: fit-content;
+  border: 1px solid #c8b99f;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #fffaf0;
+  color: #4d4438;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ─── Competition badge ────────────────────────────────────────────────────── */
+.competitionBadge {
+  border: 2px solid #7a3427;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: rgba(122, 52, 39, 0.06);
+  display: grid;
+  gap: 4px;
+}
+
+.competitionLabel {
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  color: #7a3427;
+}
+
+.competitionName {
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.timerDisplay {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.roundProgress {
+  font-size: 12px;
+  color: #725f43;
+  font-weight: 700;
+}
+
+/* ─── Round picker ─────────────────────────────────────────────────────────── */
+.roundPicker {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+
+.roundPicker button {
+  min-height: 60px;
+  border: 1px solid #c8b99f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fffaf0;
+  color: #171717;
+  text-align: left;
+  font: inherit;
+  font-weight: 750;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.roundPicker button span {
+  display: block;
+  margin-bottom: 3px;
+  color: #725f43;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.roundPicker button:hover,
+.roundPicker button:focus-visible,
+.roundPicker .activeRound {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+  background: #ece1cc;
+}
+
+.doneRound {
+  background: #e8f5e2 !important;
+  border-color: #8fb86a !important;
+}
+
+.lockedRound {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.exitBtn {
+  width: fit-content;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #4d4438;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  padding: 0 8px;
+  align-self: start;
+}
+
+.exitBtn:hover { background: #ece1cc; }
+
+/* ─── Board panel ──────────────────────────────────────────────────────────── */
+.boardPanel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.boardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #d7cbb9;
+  padding-bottom: 16px;
+}
+
+.boardHeader h2 {
+  margin: 4px 0 6px;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.boardHeader p {
+  color: #4d4438;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.statusPanel {
+  min-width: 140px;
+  display: grid;
+  gap: 6px;
+}
+
+.statusPanel span {
+  border: 1px solid #cabba4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fffaf0;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.progressMeter {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #c8b99f;
+  border-radius: 999px;
+  background: #fffaf0;
+}
+
+.progressMeter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #276960;
+  transition: width 180ms ease;
+}
+
+.solvedGroups {
+  display: grid;
+  gap: 6px;
+}
+
+.solvedGroup {
+  min-height: 64px;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.solvedGroup h3 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.solvedGroup p {
+  font-weight: 750;
+  font-size: 13px;
+}
+
+/* ─── Tile grid ────────────────────────────────────────────────────────────── */
+.optionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.optionHeader h3 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.optionHeader span {
+  color: #725f43;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.mobileReset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .selectedCount {
+    display: none;
+  }
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tile {
+  position: relative;
+  min-height: 64px;
+  border: 1px solid #c9b99f;
+  border-radius: 8px;
+  padding: 7px 22px 7px 7px;
+  background: #fffaf0;
+  color: #171717;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 80ms ease, transform 80ms ease;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  transition: background 80ms ease;
+  pointer-events: none;
+}
+
+.tile:hover::after,
+.tile:focus-visible::after {
+  background: rgba(23, 23, 23, 0.06);
+}
+
+.tile:active::after {
+  background: rgba(23, 23, 23, 0.14);
+}
+
+.tileLabel {
+  display: block;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+.selected.tile::after {
+  background: transparent;
+}
+
+.tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.selected {
+  background: #242424;
+  color: #fffaf0;
+  border-color: #242424;
+  box-shadow: inset 0 0 0 2px #fffaf0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #fffaf0;
+  color: #171717;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ─── Controls ─────────────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d7cbb9;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 250, 240, 0.72);
+}
+
+.controls p {
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.actions {
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.actions button {
+  min-width: 61px;
+  min-height: 32px;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 850;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.actions .primaryAction {
+  background: #171717;
+  color: #fffaf0;
+}
+
+/* ─── Teacher notes ────────────────────────────────────────────────────────── */
+.teacherNotes {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+  border-top: 1px solid #d7cbb9;
+  padding-top: 16px;
+}
+
+.teacherNotes h3 {
+  font-size: 18px;
+}
+
+.teacherNotesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.teacherNotesHeader p {
+  color: #7a3427;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.teacherNotesHeader button {
+  min-width: 80px;
+  min-height: 36px;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  background: #171717;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 850;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.teacherNotesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.teacherNotes article {
+  min-height: 140px;
+  border: 1px solid #d7cbb9;
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(255, 250, 240, 0.8);
+}
+
+.teacherNotes span {
+  display: block;
+  margin-bottom: 6px;
+  color: #725f43;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.teacherNotes strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.teacherNotes p {
+  color: #4d4438;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ─── Difficulty colors ────────────────────────────────────────────────────── */
+.yellow { background: #f3d76f; }
+.green  { background: #8fb86a; }
+.blue   { background: #79a8ce; }
+.purple { background: #ad86bf; }
+
+/* ─── Leaderboard ──────────────────────────────────────────────────────────── */
+.leaderboardPage {
+  display: grid;
+  place-items: start center;
+  padding: 32px 16px;
+}
+
+.leaderboardCard {
+  width: min(680px, 100%);
+  display: grid;
+  gap: 24px;
+  background: #fffaf0;
+  border: 1px solid #c8b99f;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.leaderboardHeader p {
+  color: #7a3427;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.leaderboardHeader h1 {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.myResult {
+  border: 2px solid #7a3427;
+  border-radius: 10px;
+  padding: 16px;
+  background: rgba(122, 52, 39, 0.05);
+}
+
+.myResultLabel {
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  color: #7a3427;
+  margin-bottom: 10px;
+}
+
+.myResultStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.myResultStats div {
+  display: grid;
+  gap: 2px;
+}
+
+.myResultStats span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #725f43;
+}
+
+.myResultStats strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaderTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.leaderTable th {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid #d7cbb9;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  color: #725f43;
+}
+
+.leaderTable td {
+  padding: 10px;
+  border-bottom: 1px solid #ece1cc;
+  font-weight: 650;
+}
+
+.leaderTable tbody tr:first-child td {
+  font-weight: 850;
+  color: #7a3427;
+}
+
+.myRow td {
+  background: rgba(122, 52, 39, 0.06);
+}
+
+.leaderActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ─── Tablet (≤1060px) ─────────────────────────────────────────────────────── */
+@media (max-width: 1060px) {
+  .gameShell {
+    grid-template-columns: 1fr;
+    width: min(680px, calc(100% - 24px));
+    padding: 20px 0;
+    gap: 20px;
+  }
+
+  .contextPanel {
+    border-right: 0;
+    border-bottom: 1px solid #d7cbb9;
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+
+  .mapImage {
+    width: 50px;
+    height: 50px;
+  }
+
+  .brandBlock h1 { font-size: 28px; }
+
+  .roundPicker { grid-template-columns: 1fr; }
+
+  .tileGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .teacherNotesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─── Mobile (≤640px) ──────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .gameShell {
+    width: calc(100% - 20px);
+    padding: 16px 0;
+    min-height: 100svh;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .contextPanel {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 10px;
+  }
+
+  .brandBlock {
+    align-content: center;
+  }
+
+  .brandBlock h1 {
+    font-size: 22px;
+  }
+
+  .brandBlock span {
+    display: none;
+  }
+
+  .competitionBadge {
+    grid-column: 1 / -1;
+  }
+
+  .exitBtn {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .boardHeader {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .boardHeader h2 { font-size: 24px; }
+
+  .statusPanel {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roundPicker { grid-template-columns: 1fr; }
+
+  .tileGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .tile {
+    min-height: 56px;
+    padding: 18px 4px 5px;
+    font-size: 10px;
+  }
+
+  .checkmark {
+    top: 5px;
+    right: 5px;
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+  }
+
+  .controls {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .actions button { min-width: 0; }
+
+  .teacherNotesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .homeCard {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .homeBrand h1 { font-size: 32px; }
+
+  .competeRow {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboardCard { padding: 20px; }
+
+  .leaderboardHeader h1 { font-size: 30px; }
+
+  .myResultStats { gap: 10px; }
+
+  .myResultStats strong { font-size: 16px; }
+}
+
+/* ─── Very small (≤380px) ──────────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .tileGrid { gap: 3px; }
+
+  .tile {
+    min-height: 50px;
+    font-size: 9px;
+  }
+}
